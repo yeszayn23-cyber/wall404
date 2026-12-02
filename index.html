@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Walls</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at top, #132238 0%, #090e17 75%);
+            color: #dce6f2;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .box {
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            background: rgba(15, 25, 42, 0.92);
+            border: 1px solid #263b5e;
+            border-radius: 12px;
+            padding: 36px 28px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+        }
+        .tag {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #7c98be;
+            margin-bottom: 12px;
+        }
+        h2 {
+            margin: 0 0 22px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        input {
+            width: 150px;
+            padding: 12px;
+            font-size: 22px;
+            letter-spacing: 8px;
+            text-align: center;
+            background: #0b1320;
+            color: #ffffff;
+            border: 1px solid #35507a;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+        input:focus {
+            border-color: #6b93c9;
+        }
+        button {
+            width: 150px;
+            padding: 11px 18px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #1d3252;
+            color: #eef4fb;
+            border: 1px solid #3b5c8a;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        button:hover {
+            background: #28446e;
+        }
+        .error {
+            margin-top: 14px;
+            min-height: 20px;
+            font-size: 13px;
+            color: #c97a8b;
+        }
+        #unlocked {
+            display: none;
+        }
+        .welcome-title {
+            font-size: 22px;
+            margin: 0 0 10px;
+            color: #ffffff;
+        }
+        .welcome-sub {
+            margin: 0 0 18px;
+            font-size: 14px;
+            color: #9ab2d1;
+        }
+        .replay-btn {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div id="lock-screen">
+        <div class="tag">404 WALLS</div>
+        <h2>أدخل الرقم</h2>
+        <input type="text" id="code-input" maxlength="3" inputmode="numeric" autocomplete="off" placeholder="•••">
+        <br>
+        <button type="button" onclick="unlockRoom()">فتح</button>
+        <div class="error" id="error-msg"></div>
+    </div>
+
+    <div id="unlocked">
+        <div class="tag">ACCESS GRANTED</div>
+        <p class="welcome-title">Welcome in wall 4 oh 4</p>
+        <p class="welcome-sub">السر مفتوح.</p>
+        <button type="button" class="replay-btn" onclick="playWelcomeVoice()">إعادة الصوت</button>
+    </div>
+</div>
+
+<script>
+    const SECRET_CODE = '976';
+    const WELCOME_TEXT = 'Welcome in wall 4 oh 4';
+
+    function playWelcomeVoice() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(WELCOME_TEXT);
+            msg.lang = 'en-US';
+            msg.rate = 0.9;
+            window.speechSynthesis.speak(msg);
+        }
+    }
+
+    function unlockRoom() {
+        const input = document.getElementById('code-input');
+        const errorMsg = document.getElementById('error-msg');
+        const value = input.value.trim();
+
+        if (value === SECRET_CODE) {
+            errorMsg.textContent = '';
+            document.getElementById('lock-screen').style.display = 'none';
+            document.getElementById('unlocked').style.display = 'block';
+            playWelcomeVoice();
+        } else {
+            errorMsg.textContent = 'الرقم غير صحيح';
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    document.getElementById('code-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            unlockRoom();
+        }
+    });
+</script>
+
+</body>
+</html>
