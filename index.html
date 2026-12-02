@@ -3,258 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 Walls — Terminal</title>
+    <title>404 WALLS // SYSTEM</title>
     <style>
+        :root {
+            --bg-void: #05080f;
+            --bg-panel: #0a1220;
+            --bg-elevated: #101d33;
+            --border-subtle: rgba(114, 152, 204, 0.22);
+            --border-bright: rgba(138, 178, 232, 0.52);
+            --text-main: #eaf1fa;
+            --text-muted: #8aa4c7;
+            --accent-blue: #274b7d;
+            --accent-glow: rgba(58, 109, 179, 0.35);
+            --danger: #d47a8e;
+            --success: #7fc4b2;
+        }
+
         * {
             box-sizing: border-box;
         }
+
         body {
-            background: radial-gradient(circle at center, #14243b 0%, #06090f 80%);
-            color: #d6e2f0;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(28, 56, 94, 0.42) 0%, transparent 55%),
+                linear-gradient(180deg, #060a12 0%, var(--bg-void) 100%);
+            color: var(--text-main);
             font-family: 'Courier New', Courier, monospace;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 18px;
+            padding: 20px;
+            overflow-x: hidden;
         }
-        .monitor {
+
+        .frame {
             position: relative;
             width: 100%;
-            max-width: 540px;
-            background: linear-gradient(180deg, #0c1524 0%, #070d17 100%);
-            border: 2px solid #294266;
+            max-width: 780px;
+            min-height: 470px;
+            background: linear-gradient(165deg, rgba(13, 23, 41, 0.96) 0%, rgba(7, 12, 22, 0.98) 100%);
+            border: 1px solid var(--border-bright);
             border-radius: 14px;
-            padding: 28px 24px 32px;
             box-shadow:
-                0 0 0 6px #0b1019,
-                0 22px 55px rgba(0, 0, 0, 0.85),
-                inset 0 0 40px rgba(10, 22, 42, 0.9);
+                0 0 0 1px rgba(255, 255, 255, 0.03),
+                0 28px 70px rgba(0, 0, 0, 0.88),
+                0 0 60px var(--accent-glow);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
-        .monitor::before {
+
+        .frame::after {
             content: "";
             position: absolute;
             inset: 0;
             background: repeating-linear-gradient(
                 to bottom,
-                rgba(255, 255, 255, 0.025) 0px,
-                rgba(255, 255, 255, 0.025) 1px,
+                rgba(255, 255, 255, 0.018) 0px,
+                rgba(255, 255, 255, 0.018) 1px,
                 transparent 1px,
                 transparent 4px
             );
             pointer-events: none;
+            z-index: 20;
         }
-        .top-bar {
+
+        .topbar {
+            height: 42px;
+            padding: 0 18px;
+            background: rgba(5, 9, 17, 0.9);
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #1e324f;
-            padding-bottom: 10px;
-            margin-bottom: 24px;
+            justify-content: space-between;
             font-size: 12px;
-            color: #7996be;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            z-index: 5;
         }
-        .dots {
+
+        .sys-left {
             display: flex;
-            gap: 6px;
-        }
-        .dots span {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #2c476e;
-            display: inline-block;
-        }
-        .center-box {
-            text-align: center;
-            padding: 10px 0;
-        }
-        h2 {
-            margin: 0 0 18px;
-            font-size: 19px;
-            font-weight: 600;
-            color: #e6effa;
-        }
-        input {
-            width: 150px;
-            padding: 11px;
-            font-size: 22px;
-            letter-spacing: 8px;
-            text-align: center;
-            background: #050911;
-            color: #ffffff;
-            border: 1px solid #35537d;
-            border-radius: 8px;
-            outline: none;
-            margin-bottom: 16px;
-        }
-        input:focus {
-            border-color: #6f98cf;
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 15px;
-            font-family: inherit;
-            background: #172945;
-            color: #eef4fb;
-            border: 1px solid #355480;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-        button:hover {
-            background: #223b61;
-        }
-        .error {
-            margin-top: 12px;
-            min-height: 20px;
-            font-size: 13px;
-            color: #cf7a8d;
-        }
-        #desktop {
-            display: none;
-            text-align: right;
-        }
-        .screen-note {
-            font-size: 12px;
-            color: #6b88b0;
-            margin-bottom: 14px;
-        }
-        .welcome-box {
-            background: rgba(9, 17, 30, 0.85);
-            border: 1px solid #243c5e;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 18px;
-        }
-        .welcome-line {
-            direction: ltr;
-            text-align: left;
-            font-size: 21px;
-            color: #ffffff;
-            margin: 0 0 8px;
-        }
-        .sub-line {
-            font-size: 14px;
-            color: #9cb5d6;
-            margin: 0;
-        }
-        .actions {
-            display: flex;
-            justify-content: flex-start;
+            align-items: center;
             gap: 10px;
         }
-    </style>
-</head>
-<body>
 
-<div class="monitor">
-    <div class="top-bar">
-        <span>ROOM_PC // 404 WALLS</span>
-        <div class="dots">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
-
-    <div id="lock-screen" class="center-box">
-        <h2>أدخل الرقم</h2>
-        <input type="text" id="code-input" maxlength="3" inputmode="numeric" autocomplete="off" placeholder="•••">
-        <br>
-        <button type="button" onclick="unlockPC()">فتح</button>
-        <div class="error" id="error-msg"></div>
-    </div>
-
-    <div id="desktop">
-        <div class="screen-note">DESKTOP SESSION ACTIVE</div>
-        <div class="welcome-box">
-            <p class="welcome-line">Welcome in wall 4 oh 4</p>
-            <p class="sub-line">تم فتح شاشة الحاسوب داخل الغرفة.</p>
-        </div>
-        <div class="actions">
-            <button type="button" onclick="playVoice()">إعادة الصوت</button>
-        </div>
-    </div>
-</div>
-
-<!-- ضعي ملف الصوت voice.mp3 بجانب index.html إذا أردتِ صوتاً واقعياً مخصصاً -->
-<audio id="custom-audio" src="voice.mp3" preload="auto"></audio>
-
-<script>
-    const SECRET_CODE = '976';
-    const PHRASE = 'Welcome in wall 4 oh 4';
-
-    function pickMaleVoice() {
-        const voices = window.speechSynthesis.getVoices();
-        return (
-            voices.find(v => /male|david|mark|alex|daniel|george|ryan/i.test(v.name)) ||
-            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) ||
-            null
-        );
-    }
-
-    function speakStrainedMale() {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(PHRASE);
-        utterance.lang = 'en-US';
-        utterance.pitch = 0.45; // طبقة صوت منخفضة أقرب لصوت رجل ثقيل
-        utterance.rate = 0.72;  // إبطاء طفيف يعطي إحساس ثقل أو اختناق
-
-        const selectedVoice = pickMaleVoice();
-        if (selectedVoice) {
-            utterance.voice = selectedVoice;
+        .diamond {
+            width: 8px;
+            height: 8px;
+            background: #8ab2e8;
+            transform: rotate(45deg);
+            display: inline-block;
         }
 
-        window.speechSynthesis.speak(utterance);
-    }
-
-    function playVoice() {
-        const audioEl = document.getElementById('custom-audio');
-        if (audioEl && audioEl.getAttribute('src')) {
-            audioEl.currentTime = 0;
-            audioEl.play().catch(() => {
-                speakStrainedMale();
-            });
-        } else {
-            speakStrainedMale();
+        .sys-status {
+            color: var(--text-main);
+            font-weight: 600;
         }
-    }
 
-    function unlockPC() {
-        const input = document.getElementById('code-input');
-        const errorMsg = document.getElementById('error-msg');
-        const val = input.value.trim();
-
-        if (val === SECRET_CODE) {
-            errorMsg.textContent = '';
-            document.getElementById('lock-screen').style.display = 'none';
-            document.getElementById('desktop').style.display = 'block';
-            playVoice();
-        } else {
-            errorMsg.textContent = 'الرقم غير صحيح';
-            input.value = '';
-            input.focus();
+        /* Lock Screen */
+        #lock-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 36px 24px;
+            z-index: 4;
         }
-    }
 
-    if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = () => {
-            pickMaleVoice();
-        };
-    }
-
-    document.getElementById('code-input').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-            unlockPC();
+        .lock-badge {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            background: rgba(16, 29, 51, 0.55);
         }
-    });
-</script>
 
-</body>
-</html>
+        .lock-title {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0
